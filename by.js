@@ -5,6 +5,7 @@ var fs = require('fs')
 var path = require('path')
 // 可改寫副檔名及編碼
 var x = '.srt'
+var y = '.txt'
 var ru = 'utf16le'
 var wu = 'utf16le'
 // 完成後的副檔名
@@ -58,7 +59,28 @@ function XmlAddMypb(go) {
             okfile += '\n<章>' + k.replace('.srt', '') + '</章>\n' + c.join('\n')
 
             // 完成時返回通知
-            console.log('by is OK: ' + n + afterName)
+            console.log('by srt is OK: ' + n + afterName)
+
+        } else if (path.extname(n) == y && n != 'by.txt') {
+            // 用絕對路徑讀入檔案，使用node的readFileSync同步函數
+            // 先處理一些內文
+            var a1 = fs.readFileSync(n, ru).replace(/﻿/g, '')
+            // 導入陣列
+            // var b1 = a1.split('\n')
+            // var c1 = []
+            // for (var i = 0; i < b1.length; i++) {
+            //     b1[i] = b1[i].replace(/^\d+ $/g, '')
+            //     // 截取有筆錄的行
+            //     if (/\W/.test(b[i])) {
+            //         c.push(b[i])
+            //     }
+            // }
+            // 導入物件內
+            // 加入Accelon3的樹狀目錄的章節標記
+            okfile += '\n<章>' + k.replace('.txt', '') + '</章>\n' + a1
+
+            // 完成時返回通知
+            console.log('by txt is OK: ' + n + afterName)
         }
     }
 
