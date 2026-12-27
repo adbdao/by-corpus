@@ -1,3 +1,6 @@
+cd D:\GitHub\by-corpus
+
+node gen.js
 
 cd /d D:\GitHub\by-corpus\ÀÉ®×§¹¦¨
 
