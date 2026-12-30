@@ -1,7 +1,7 @@
 git status
 
 git add .
-git commit -am "update COR"
+git commit -am "update COR and ADB"
 
 git push
 git push
