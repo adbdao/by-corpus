@@ -208,7 +208,7 @@ function XmlAddMypb(go) {
             // .replace(/字>/g, 'zi>')
             // .replace(/原出處>/g, 'ptr>')
             // .replace(/參考書>/g, 'def>')
-            .replace(/期>/g, 'l>')
+            .replace(/期>/g, 'wi>')
             .replace(/藥>/g, 'by>')
             .replace(/方>/g, 'bf>')
             .replace(/症>/g, 'bz>')
